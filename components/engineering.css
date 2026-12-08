@@ -1,0 +1,70 @@
+.engineering-heading { display:flex; justify-content:space-between; align-items:end; gap:1rem; margin-bottom:clamp(1.25rem,2.5vw,2rem); }
+.engineering-heading > .text-link { padding-bottom:.3rem; }
+.stack-console { display:grid; grid-template-columns:minmax(15rem,.8fr) minmax(0,1.9fr); border:1px solid #adbba9; background:#f0f2e9; }
+.stack-selector { background:#e8eddf; border-right:1px solid #b8c4b2; padding:.65rem; }
+.stack-caption, .case-file, .stack-tools, .stack-schematic, .stack-select, .forecast-switch, .forecast-plot figcaption, .signal-flow, .delivery-path { font-family:var(--mono); }
+.stack-caption { display:flex; gap:.5rem; align-items:center; color:#405f48; padding:.55rem .55rem .85rem; font-size:.69rem; }
+.stack-tabs { display:grid; }
+.stack-tabs button { display:grid; grid-template-columns:1.25rem 1fr .9rem; gap:.55rem; align-items:center; text-align:left; padding:.57rem .65rem; color:#314c39; border-top:1px solid #bfccba; font-size:.86rem; line-height:1.35; }
+.stack-tabs button > svg:last-child { opacity:0; }
+.stack-tabs button:hover { background:#d8e4d2; }
+.stack-tabs button[aria-selected=true] { color:#e5ffdd; background:#204730; border-color:#204730; }
+.stack-tabs button[aria-selected=true] > svg:last-child { opacity:1; }
+.stack-select { display:none; }
+.stack-panel { align-self:stretch; min-width:0; padding:clamp(1.15rem,3vw,2.55rem); display:grid; align-items:center; }
+.discipline-name { display:flex; gap:.7rem; align-items:center; }
+.discipline-name svg { flex:none; color:var(--accent); }
+.discipline-name h3,.capability-layout h3 { font:580 clamp(1.5rem,2.9vw,2.45rem)/1.07 var(--display); letter-spacing:-.045em; }
+.stack-tools { color:var(--accent); font-size:clamp(.72rem,1.25vw,.9rem); margin-top:.7rem; }
+.stack-description,.capability-layout article > p { font-size:.94rem; line-height:1.57; max-width:64ch; }
+.stack-description { color:var(--muted); margin-top:.75rem; }
+.stack-schematic { margin:1.1rem 0 .9rem; padding:1rem clamp(.75rem,2vw,1.4rem) 1.2rem; background-color:#1a3025; background-image:radial-gradient(#7da58c60 .72px,transparent .9px); background-size:12px 12px; color:#e5f4e8; }
+.stack-schematic figcaption,.case-file { font-size:.69rem; letter-spacing:.015em; }
+.stack-schematic figcaption { color:#b8d1bf; }
+.stack-schematic ol { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); margin-top:1.3rem; }
+.stack-schematic li { display:flex; position:relative; flex-direction:column; align-items:center; gap:.6rem; text-align:center; font-size:clamp(.62rem,1vw,.78rem); overflow-wrap:anywhere; }
+.stack-schematic li:not(:last-child)::before { content:''; position:absolute; top:.96rem; left:50%; width:100%; border-top:1px solid #8ab699; }
+.stack-schematic i { position:relative; display:grid; place-items:center; height:2rem; width:2rem; background:#1d3729; color:#c4efc5; border:1px solid #99bfa0; border-radius:50%; }
+.stack-schematic li:first-child i { border-radius:4px; }
+.stack-schematic li:last-child i { color:#f3d295; border-color:#c4a878; }
+.stack-sources { display:flex; column-gap:1.4rem; row-gap:.35rem; flex-wrap:wrap; }
+.stack-note { margin-top:.6rem; color:var(--muted); font-size:.77rem; }
+.capability-layout { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:1px; border:1px solid var(--line); background:var(--line); }
+.capability-layout article { padding:clamp(1.15rem,2.6vw,2.1rem); min-width:0; }
+.forecast-case { grid-row:span 2; background:#182e22; color:#eff6e8; display:flex; flex-direction:column; justify-content:center; align-items:start; }
+.case-file { display:block; margin-bottom:.65rem; color:var(--accent); }
+.forecast-case .case-file { color:#bad6bd; }
+.capability-layout article > p { margin-top:.65rem; }
+.forecast-case > p { color:#c2d4c5; }
+.forecast-switch { display:flex; flex-wrap:wrap; border:1px solid #6c8872; margin-top:1.2rem; }
+.forecast-switch button { min-height:2.3rem; padding:.35rem .68rem; font-size:.75rem; }
+.forecast-switch button[aria-pressed=true] { background:#c6dfbb; color:#193321; }
+.forecast-plot { width:100%; margin:.65rem 0 1rem; }
+.forecast-plot svg { width:100%; height:auto; }
+.forecast-plot text { font:10px var(--mono); fill:#c6dac9; }
+.forecast-plot figcaption { display:flex; justify-content:space-between; gap:.5rem; flex-wrap:wrap; padding:.6rem 0; margin-top:.5rem; border-block:1px solid #48634e; font-size:.73rem; }
+.forecast-plot strong { font-weight:400; color:#ffda94; }
+.forecast-case > a { display:inline-flex; align-items:center; gap:.5rem; color:#c7ebc7; font:.76rem var(--mono); }
+.capability-layout a:hover { text-decoration:underline; }
+.capability-note { background:#edf0e5; }
+.capability-note:last-child { background:#f3f0e4; }
+.capability-note h3 { font-size:clamp(1.45rem,2.2vw,1.95rem); }
+.capability-note > p { color:var(--muted); }
+.signal-flow,.delivery-path { display:flex; align-items:center; gap:.5rem; margin:.9rem 0; font-size:.7rem; }
+.signal-flow span,.delivery-path > div span { display:flex; align-items:center; gap:.35rem; }
+.signal-flow svg { flex:none; width:15px; height:15px; color:var(--accent); }
+.delivery-path > div { display:grid; gap:.25rem; border-left:1px solid #9aa895; padding-left:.65rem; }
+@media (prefers-reduced-motion:no-preference) { .stack-detail { animation:stack-detail-in .18s ease-out; } @keyframes stack-detail-in { from { transform:translateY(3px); } } }
+@media (max-width:46rem) {
+  .engineering-heading { align-items:start; flex-direction:column; gap:.65rem; }
+  .stack-console,.capability-layout { grid-template-columns:minmax(0,1fr); }
+  .stack-selector { border-right:0; border-bottom:1px solid #b8c4b2; padding:.8rem 1rem 1rem; }
+  .stack-caption { padding:0 0 .5rem; }
+  .stack-tabs { display:none; }
+  .stack-select { display:block; width:100%; min-height:2.75rem; background:#f7f8ef; color:var(--ink); border:1px solid #9baa97; padding:.5rem; font-size:1rem; }
+  .forecast-switch button { min-height:2.75rem; }
+  .signal-flow { flex-wrap:wrap; gap:.35rem; }
+}
+@media (max-width:32rem) { .stack-schematic li { font-size:.66rem; } .stack-panel { padding:1rem; } }
+@media (min-width:46.01rem) and (max-width:60rem) { .signal-flow,.delivery-path { flex-wrap:wrap; } }
+@media (pointer:coarse) and (min-width:46.01rem) { .stack-tabs button { min-height:2.75rem; } }

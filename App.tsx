@@ -1,88 +1,81 @@
-import React, { useRef } from 'react';
+import { useEffect, useLayoutEffect } from 'react';
 import Header from './components/Header';
 import Hero from './components/Hero';
 import About from './components/About';
 import Skills from './components/Skills';
+import Capabilities from './components/Capabilities';
+import CaseStudies from './components/CaseStudies';
+import Lab from './components/Lab';
 import Projects from './components/Projects';
 import Experience from './components/Experience';
 import Certificates from './components/Certificates';
+import Achievements, { achievementsPath } from './components/Achievements';
 import FreelancePricing from './components/FreelancePricing';
 import Contact from './components/Contact';
 import Footer from './components/Footer';
-
-import ParticlesBackground from './components/ParticlesBackground';
 import CustomCursor from './components/CustomCursor';
-import InteractiveTerminal from './components/InteractiveTerminal';
-import MagneticFloaters from './components/MagneticFloaters';
+import { SketchbookProvider } from './components/Sketchbook';
 
-const App: React.FC = () => {
-  const contactRef = useRef<HTMLDivElement>(null);
+const App = () => {
+  const standalone = window.location.pathname.replace(/\/(?:index\.html)?$/, '') === achievementsPath;
 
-  // Keyboard shortcut to scroll to contact section (Ctrl+K / Cmd+K)
-  React.useEffect(() => {
-    const handleKeyDown = (e: KeyboardEvent) => {
-      if ((e.ctrlKey || e.metaKey) && e.key === 'k') {
-        e.preventDefault();
-        contactRef.current?.scrollIntoView({ behavior: 'smooth' });
+  useLayoutEffect(() => {
+    // Cross-page fragments can be resolved before React mounts their sections.
+    const [navigation] = performance.getEntriesByType('navigation') as PerformanceNavigationTiming[];
+    const needsFragment = !navigation || navigation.type === 'navigate'
+      || (navigation.type === 'reload' && window.scrollY === 0);
+    if (window.location.hash && needsFragment) {
+      const target = document.getElementById(window.location.hash.slice(1));
+      if (target) {
+        target.scrollIntoView({ behavior: 'instant' });
+        if (target.tabIndex < 0) target.tabIndex = -1;
+        target.focus({ preventScroll: true });
       }
-    };
-    window.addEventListener('keydown', handleKeyDown);
-    return () => window.removeEventListener('keydown', handleKeyDown);
+    }
   }, []);
 
+  useEffect(() => {
+    if (standalone) {
+      document.title = 'Achievements | Anchal Kumar Shrivastav';
+      return;
+    }
+
+    const scrollToContact = (event: KeyboardEvent) => {
+      if ((event.ctrlKey || event.metaKey) && event.key === 'k' && !document.querySelector('dialog[open]')) {
+        event.preventDefault();
+        const contact = document.getElementById('contact');
+        contact?.scrollIntoView();
+        contact?.querySelector<HTMLInputElement>('input[name="name"]')?.focus({ preventScroll: true });
+      }
+    };
+    window.addEventListener('keydown', scrollToContact);
+    return () => window.removeEventListener('keydown', scrollToContact);
+  }, [standalone]);
+
   return (
-    <div className="relative min-h-screen bg-[#030303] text-gray-200 overflow-x-hidden transition-opacity duration-1000 opacity-100">
-      
-      {/* Subtle nodes/mesh grid background */}
-      <ParticlesBackground />
-
-      {/* Magnetic floating dots — decorative background layer */}
-      <MagneticFloaters />
-
-      {/* Interactive Dual-Stage Spring Cursor */}
+    <div className="site">
       <CustomCursor />
-
-      {/* Clean glassmorphic top navigation */}
-      <Header />
-
-      <main className="px-6 sm:px-12 md:px-24">
-        
-        {/* 1. Hero Landing */}
-        <Hero />
-
-        {/* 2. About Identity Section */}
-        <About />
-
-        {/* 3. Tech stack/Skills Matrix */}
-        <Skills />
-
-        {/* 4. Interactive Terminal — placed after skills for natural flow */}
-        <div className="py-16 max-w-5xl mx-auto px-6">
-          <InteractiveTerminal />
-        </div>
-
-        {/* 5. Showcase Projects */}
-        <Projects />
-
-        {/* 6. Dynamic Career/Education Timeline */}
-        <Experience />
-
-        {/* 7. Certificates & Credentials */}
-        <Certificates />
-
-        {/* 8. Freelance Services — pricing & hire CTA */}
-        <FreelancePricing />
-
-        {/* 9. Contact Form Section */}
-        <div ref={contactRef}>
-          <Contact />
-        </div>
-
+      <a className="skip-link" href="#main-content">Skip to content</a>
+      <Header isAchievementsPage={standalone} />
+      <main id="main-content" tabIndex={-1}>
+        {standalone ? <Achievements standalone /> : (
+          <SketchbookProvider>
+            <Hero />
+            <Projects />
+            <CaseStudies />
+            <Experience />
+            <Achievements />
+            <About />
+            <Skills />
+            <Capabilities />
+            <Lab />
+            <Certificates />
+            <FreelancePricing />
+            <Contact />
+          </SketchbookProvider>
+        )}
       </main>
-
-      {/* Footer details */}
       <Footer />
-
     </div>
   );
 };

@@ -1,0 +1,98 @@
+/* Desktop scroll chapters share the activation conditions in useScrollStage. */
+.awards-route { margin-top: .8rem; }
+.awards-stage { display: none; }
+
+@media (min-width: 58rem) and (min-height: 40rem) and (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .awards-sequence {
+    display: grid;
+    grid-template-columns: minmax(0,.86fr) minmax(0,1.14fr);
+    align-items: start;
+    gap: clamp(2rem, 5vw, 6rem);
+  }
+  .awards-stage {
+    position: sticky;
+    top: calc(var(--header-height) + 1.4rem);
+    display: block;
+    --medal-turn: -12deg;
+    --medal-rise: 0px;
+  }
+  .medal-mount {
+    position: relative;
+    display: grid;
+    min-height: clamp(22rem, 54svh, 31rem);
+    place-items: center;
+    perspective: 850px;
+    isolation: isolate;
+    border-block: 1px solid #bbcab9;
+    background-color: #e9eee3;
+    background-image: repeating-linear-gradient(135deg,transparent 0 5px,#70897712 5px 6px);
+  }
+  .medal-coin {
+    position: relative;
+    width: min(76%, 24rem);
+    aspect-ratio: 1;
+    transform-style: preserve-3d;
+    transform: translateY(var(--medal-rise)) rotateX(8deg) rotateY(var(--medal-turn)) rotateZ(-3deg);
+  }
+  .medal-face { position: absolute; inset: 0; width: 100%; height: 100%; backface-visibility: hidden; transform: translateZ(3.5px); }
+  .medal-back { transform: rotateY(180deg) translateZ(3.5px); }
+  .medal-edge {
+    position: absolute;
+    inset: 5%;
+    border-radius: 50%;
+    background: #778677;
+    border: 1px solid #657060;
+  }
+  .medal-edge:first-child { transform: translateZ(-2px); }
+  .medal-edge:nth-child(3) { transform: translateZ(2px); }
+  .medal-shadow {
+    position: absolute;
+    width: 57%;
+    height: 4%;
+    bottom: 11%;
+    border-radius: 50%;
+    background: radial-gradient(ellipse, #34443740, #5b6d4e10 55%, transparent 72%);
+  }
+  .awards-sequence .award-grid { display: block; }
+  .awards-sequence .award-card {
+    min-height: clamp(25rem, 59svh, 36rem);
+    justify-content: center;
+    border-color: var(--line);
+    border-top-width: 1px;
+    padding: clamp(1.5rem, 3.5vw, 3rem) 0;
+    background: transparent;
+  }
+  .award-card > .text-link { margin-top: .65rem; }
+  .awards-sequence .award-card:first-child { border-top-color: var(--ink); }
+}
+@media (max-width: 57.99rem), (max-height: 39.99rem), (hover: none), (pointer: coarse), (prefers-reduced-motion: reduce) {
+  .awards-stage {
+    display: block;
+    padding: clamp(.65rem, 2vw, 1.4rem);
+    margin-bottom: 1rem;
+    background-color: #e9eee3;
+    background-image: repeating-linear-gradient(135deg,transparent 0 5px,#70897712 5px 6px);
+    border-block: 1px solid #bbcab9;
+  }
+  .medal-coin { display: flex; align-items: center; justify-content: center; }
+  .medal-face { width: min(34%, 9rem); transform: rotate(-7deg); }
+  .medal-back { margin-left: -1.1rem; transform: translateY(4%) rotate(7deg); }
+  .medal-edge, .medal-shadow { display: none; }
+}
+@supports (animation-timeline: view()) {
+  @media (max-width: 57.99rem) and (prefers-reduced-motion: no-preference) {
+    .case-chapter__media .work-window {
+      animation: handheld-project linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 93%;
+    }
+    @keyframes handheld-project {
+      from { transform: perspective(70rem) rotateY(-4deg) rotateZ(-1.5deg) scale(.94); }
+      to { transform: none; }
+    }
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .awards-standalone > .section-heading { animation: awards-arrive .25s ease-out; }
+  @keyframes awards-arrive { from { transform: translateY(6px); } }
+}

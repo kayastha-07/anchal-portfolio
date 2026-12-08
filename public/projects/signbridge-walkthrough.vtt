@@ -1,0 +1,7 @@
+WEBVTT
+
+00:00:00.150 --> 00:00:02.600
+MediaPipe tracks the sample hand. The prototype labels it A.
+
+00:00:02.600 --> 00:00:03.700
+Camera off. A is typed separately into the Speak field.

@@ -1,0 +1,134 @@
+.sketchbook {
+  position: relative;
+  isolation: isolate;
+  min-width: 0;
+  color: #214b37;
+  background: #f5f2df;
+  border: 1px solid #687766;
+  border-radius: 3px 6px 5px 2px;
+  box-shadow: 2px 3px 0 #d5d6bd, 3px 4px 0 #879280, 5px 6px 0 #dde1ca,
+    6px 7px 0 #9ba48c, 3px 15px 22px -16px #263d28a8;
+}
+.sketch-binding, .sketch-binding > *, .sketch-tools__bar, .sketch-tools__bar span, .sketch-tools__bar > div {
+  display: flex;
+  align-items: center;
+}
+.sketch-binding {
+  justify-content: space-between;
+  gap: .4rem;
+  padding: .25rem clamp(.7rem, 2vw, 1.45rem);
+  color: #f2f4df;
+  background: #244737;
+  font: .7rem/1.3 var(--mono);
+}
+.sketch-binding > *, .sketch-tools__bar span { gap: .45rem; }
+.sketch-binding a { min-height: 2.3rem; color: #dce9cb; }
+.sketch-binding a:hover, .contact-imprint a:hover, .sketch-tools__bar button:first-child:hover { text-decoration: underline; }
+.sketch-plate {
+  position: relative;
+  display: grid;
+  align-items: center;
+  grid-template-columns: .87fr 1.13fr;
+  padding: .65rem 1rem .15rem clamp(1.3rem, 3vw, 2.7rem);
+  background-image: radial-gradient(#59764924 .65px, transparent .9px);
+  background-size: 13px 13px;
+}
+.sketch-typeset { position: relative; z-index: 1; padding-block: .8rem; }
+.sketch-typeset h2 {
+  margin: 0;
+  font: 500 clamp(2.5rem, 4.15vw, 4.1rem)/.91 var(--serif);
+  letter-spacing: -.072em;
+}
+.sketch-typeset h2 em { font-weight: 400; }
+.sketch-typeset p { max-width: 19ch; margin: 1rem 0 0; font: .77rem/1.5 var(--mono); color: #435746; }
+.botanical-print { display: block; width: 100%; max-height: 18.7rem; color: #244d35; overflow: visible; }
+.botanical-vein { stroke: #386b41; }
+.botanical-inner { --petal-paper: #f7f3d9; }
+.sketch-tools { margin: 0 clamp(.85rem, 2vw, 1.45rem) .85rem; border-top: 1px solid #b2b69c; }
+.sketch-tools__bar { justify-content: space-between; gap: .25rem; font: .68rem/1.35 var(--mono); }
+.sketch-tools__bar button { display: grid; place-items: center; min-height: 2.25rem; min-width: 2.25rem; padding: .15rem .45rem; }
+.sketch-tools__bar button:disabled { opacity: .45; }
+.ink-pad {
+  display: block;
+  width: 100%;
+  height: clamp(3.25rem, 4.4vw, 3.85rem);
+  touch-action: none;
+  user-select: none;
+  cursor: crosshair;
+  border: 1px dashed #899981;
+  border-radius: 2px;
+  background: repeating-linear-gradient(0deg, #fffcf1 0 17px, #dce0c9 17px 18px);
+}
+.ink-pad path, .name-ink path, .contact-imprint path {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.9;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+  vector-effect: non-scaling-stroke;
+}
+.ink-pad .ink-pad__guide { opacity: .55; stroke-width: 1.2; stroke-dasharray: 3 5; }
+.ink-pad[data-drawing] :is(.ink-pad__saved, .ink-pad__guide) { opacity: .12; }
+.sketch-name { position: relative; width: fit-content; max-width: 100%; }
+.name-ink { position: absolute; right: 12%; bottom: -.72rem; width: 62%; height: .9rem; color: var(--accent); pointer-events: none; }
+.name-ink path { stroke-width: 1.5; }
+.contact-imprint { margin-top: 1.25rem; max-width: 17rem; padding: .65rem .85rem; border: 1px dashed #819989; color: #c6eac4; }
+.contact-imprint svg { display: block; width: 100%; height: 2rem; }
+.contact-imprint figcaption { display: flex; justify-content: space-between; gap: .6rem; margin-top: .4rem; font: .62rem/1.5 var(--mono); }
+.contact-imprint a { text-decoration: underline; text-underline-offset: .15rem; }
+.lab-instruments { min-width: 0; }
+.lab-instruments .lab-notes { border-top: 1px solid var(--line); }
+.lab-instruments .lab-notes article { padding-block: .85rem; }
+.lab-workstation { display: grid; align-content: center; min-width: 0; padding: clamp(.65rem, 1.5vw, 1.35rem); background: #dce5d8; }
+.lab-workstation .dev-console { width: 100%; max-width: none; }
+.journey-note {
+  display: flex; align-items: center; gap: .65rem; width: fit-content; max-width: 38rem; margin: 1rem 0 0;
+  font: italic 1.08rem/1.35 var(--serif); color: var(--accent);
+}
+.journey-note svg { flex: none; width: 2rem; height: 1.5rem; fill: none; stroke: currentColor; stroke-width: 1.6; }
+.journey-note:hover { text-decoration: underline; text-underline-offset: 3px; }
+.portrait-paper { position: relative; padding: .55rem .55rem 2.75rem; border: 1px solid #bdc4b2; background: #efecd9; }
+.portrait-paper #portrait-inscription {
+  position: absolute; inset: .55rem .55rem 2.75rem; align-content: center;
+  padding: clamp(.6rem, 2.4vw, 2.6rem);
+  background: repeating-linear-gradient(0deg, #f5f2df 0 24px, #d5d9bd 24px 25px);
+  font: italic clamp(1rem, 1.9vw, 1.55rem)/1.35 var(--serif); color: #2e513b;
+}
+.portrait-turn, .sketch-toggle {
+  position: absolute; display: inline-flex; gap: .4rem; align-items: center; justify-content: center;
+  min-height: 2.75rem; padding: .35rem .6rem;
+  font: .68rem/1.2 var(--mono); color: #1d402e;
+}
+.portrait-turn { bottom: 0; right: .25rem; }
+.portrait-turn:hover { text-decoration: underline; }
+.sketch-frame { position: absolute; inset: 0; z-index: 2; pointer-events: none; color: #31533e; }
+.sketch-corner { position: absolute; width: 2.1rem; height: 2.1rem; stroke: currentColor; }
+.sketch-corner--top { left: .18rem; top: .15rem; }
+.sketch-corner--bottom { right: .18rem; bottom: .15rem; transform: rotate(180deg); }
+.portrait-paper .sketch-corner--bottom { bottom: 2.35rem; }
+.corner-bloom { fill: #eaf0d2; stroke-width: 1; }
+.corner-bracket { opacity: 0; }
+:is(.portrait-paper,.case-reel__frame,.case-chapter__media):focus-within,
+.portrait-print[data-turned="true"], .case-chapter__media[data-view="sketch"] { --flower-visibility: 0; --bracket-visibility: 1; }
+.sketch-corner .corner-bloom { opacity: var(--flower-visibility, 1); }
+.sketch-corner .corner-bracket { opacity: var(--bracket-visibility, 0); }
+@media (hover: hover) {
+  :is(.portrait-paper, .case-reel__frame, .case-chapter__media):hover { --flower-visibility: 0; --bracket-visibility: 1; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .botanical-head { animation: ink-blossom .5s cubic-bezier(.2,.72,.22,1) backwards; }
+  @keyframes ink-blossom { from { transform: rotate(-7deg) scale(.88); } }
+  .corner-bracket, .corner-bloom { transition: opacity .23s ease; }
+  .name-ink { animation: ink-appear .35s ease-out both; }
+  @keyframes ink-appear { from { opacity: 0; } }
+}
+@media (max-width: 47rem) {
+  .sketchbook { width: 100%; }
+  .sketch-plate { padding-left: 1.2rem; }
+  .sketch-typeset p { margin-top: .65rem; font-size: .7rem; }
+  .sketch-binding a, .sketch-tools__bar button { min-height: 2.75rem; }
+  .sketch-tools__bar button { min-width: 2.75rem; }
+  .botanical-print { max-height: 13.5rem; }
+  .ink-pad { height: 3.75rem; }
+  .portrait-print.profile-photo { max-width: 20rem; }
+}

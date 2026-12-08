@@ -94,15 +94,22 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
     });
   }
 
-  const { name, email, message, recaptchaToken } = req.body ?? {};
+  const { name: rawName, email: rawEmail, message: rawMessage, recaptchaToken } = req.body ?? {};
 
   // Basic validation
-  if (!name || !email || !message) {
+  if (!rawName || !rawEmail || !rawMessage) {
     return res.status(400).json({ message: "All fields are required." });
   }
 
-  if (typeof name !== "string" || typeof email !== "string" || typeof message !== "string") {
+  if (typeof rawName !== "string" || typeof rawEmail !== "string" || typeof rawMessage !== "string") {
     return res.status(400).json({ message: "Invalid input." });
+  }
+
+  const name = rawName.trim();
+  const email = rawEmail.trim();
+  const message = rawMessage.trim();
+  if (!name || !email || !message) {
+    return res.status(400).json({ message: "All fields are required." });
   }
 
   if (!isValidEmail(email)) {
